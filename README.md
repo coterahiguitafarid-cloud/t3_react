@@ -1,7 +1,76 @@
 # Motora - Full Stack (React + Express + Neon)
 
-Catalogo de motos con autenticacion, favoritos, cotizaciones y contacto.
-Frontend en React/Vite (MUI) y backend en Node.js/Express con PostgreSQL (Neon).
+> Catálogo de motos con autenticación, favoritos, cotizaciones y contacto.
+> Frontend **React + Vite + Material UI**, backend **Node.js + Express** y base de datos **PostgreSQL en Neon**.
+
+**Repositorio GitHub:** `https://github.com/<TU_USUARIO>/<TU_REPOSITORIO>`
+(reemplaza este valor por la URL real antes de entregar).
+
+## Contenido
+
+1. [Descripción](#descripción)
+2. [Características principales](#características-principales)
+3. [Interfaz gráfica](#interfaz-gráfica)
+4. [Datos importantes del Autor](#datos-importantes-del-autor)
+5. [Arquitectura del Proyecto](#arquitectura-del-proyecto)
+6. [Puesta en marcha en local](#1-puesta-en-marcha-en-local)
+7. [Crear la base de datos en Neon](#2-crear-la-base-de-datos-en-neon-paso-a-paso)
+8. [Endpoints de la API](#3-endpoints-de-la-api)
+9. [Desplegar el backend](#4-desplegar-el-backend-render-o-railway)
+10. [Conectar el frontend en Vercel](#5-conectar-el-frontend-en-vercel)
+11. [Variables de entorno](#6-variables-de-entorno)
+12. [Checklist de entrega](#checklist-de-entrega)
+
+## Descripción
+
+Motora es una aplicación web para explorar un catálogo de motos, consultar fichas técnicas, guardar favoritos, solicitar cotizaciones y enviar mensajes de contacto. El frontend está construido con React + Vite + Material UI y el backend con Node.js + Express.
+
+La base de datos es **PostgreSQL alojada en Neon** (`DATABASE_URL`). **No se usa MongoDB**: la persistencia está modelada con tablas relacionales, foreign keys, índices y migraciones SQL.
+
+## Características principales
+
+- Catálogo con marcas, categorías y 20 motos de ejemplo cargadas por seed.
+- Búsqueda, filtros por marca/categoría/estado, orden por precio y paginación.
+- Ficha técnica: cilindraje, potencia, par, peso, año, precio, estado y stock.
+- Registro/login con JWT, perfil de usuario y rutas protegidas.
+- Favoritos por usuario y formulario de cotización asociado a una moto.
+- Formulario de contacto persistido en base de datos.
+- API REST con validaciones Zod, CORS, errores JSON y rate limit básico.
+- Scripts idempotentes para crear el esquema y cargar datos de prueba.
+- Preparado para desplegar frontend en Vercel y backend en Render/Railway.
+
+## Interfaz gráfica
+
+La UI usa tema oscuro con acento naranja y componentes Material UI.
+
+![Vista principal de Motora](frontend/src/assets/hero.png)
+
+| Ruta | Pantalla | Qué hace |
+| --- | --- | --- |
+| `/` | Landing | Portada, familias destacadas y acceso rápido. |
+| `/modelos` | Catálogo | Lista motos reales, filtros, paginación, favoritos, detalle y cotización. |
+| `/login` / `/signup` | Acceso | Autenticación contra la API. |
+| `/dashboard` | Panel | Perfil del usuario y lista de favoritos. |
+| `/experiencias` | Comunidad | Rutas y eventos de ejemplo. |
+| `/nosotros` | Nosotros | Información del proyecto. |
+| `/contacto` | Contacto | Formulario que guarda el mensaje en PostgreSQL. |
+
+> Para la entrega puedes añadir capturas debajo de esta tabla con `![Catálogo](ruta/captura.png)`.
+
+## Datos importantes del Autor
+
+- Nombre/alias registrado en Git: `coterahiguitafarid-cloud`
+- Correo registrado en Git: `coterahiguitafarid@gmail.com`
+- Repositorio GitHub: `https://github.com/<TU_USUARIO>/<TU_REPOSITORIO>`  
+  Reemplaza ese valor por la URL real antes de entregar.
+
+## Repositorio GitHub (Vínculo)
+
+Cuando subas el proyecto a GitHub, copia la URL del repositorio
+(`https://github.com/TU_USUARIO/TU_REPOSITORIO`) y pégala en el botón
+**Vínculo** de la plataforma de entrega.
+
+## Arquitectura del Proyecto
 
 ```
 t3_react/
@@ -29,6 +98,27 @@ t3_react/
 │  └─ scripts/db-init.js     # Ejecuta schema/seed
 └─ render.yaml               # Despliegue del backend en Render
 ```
+
+### Base de datos
+
+El proyecto usa **PostgreSQL**, no MongoDB. Neon es un servicio de PostgreSQL
+administrado, por eso `DATABASE_URL` es una cadena `postgresql://...` y el
+esquema vive en `backend/db/schema.sql`.
+
+| Tabla | Relación principal |
+| --- | --- |
+| `users` | Usuarios y roles (`user` / `admin`). |
+| `brands` | Marcas de motos (1 → N motos). |
+| `categories` | Categorías (1 → N motos). |
+| `motorcycles` | Catálogo con ficha técnica y FK a marca/categoría. |
+| `favorites` | Relación N:N entre usuarios y motos. |
+| `quotes` | Cotizaciones de un usuario sobre una moto. |
+| `contact_messages` | Mensajes del formulario de contacto. |
+
+> Si la asignación exige **MongoDB** en lugar de PostgreSQL, la API y el
+> frontend pueden mantenerse, pero habría que reemplazar `pg` por `mongodb`
+> y migrar el esquema a colecciones. Actualmente la entrega está lista para
+> **Neon (PostgreSQL)**, que es lo que se solicita en este repositorio.
 
 ## Por que Node.js/Express y no FastAPI
 
@@ -294,3 +384,26 @@ despues de cambiar variables (Vite las incrusta en el build).
 - Codigos usados: `400` datos invalidos, `401` sin sesion, `403` sin permisos,
   `404` no encontrado, `409` duplicado, `422` validacion, `429` rate limit.
 - Rate limit basico en `/auth`, `/quotes` y `/contact`.
+
+## Checklist de entrega
+
+- [x] Proyecto con frontend, backend y base de datos PostgreSQL (Neon).
+- [x] `README.md` con descripción, características, interfaz gráfica,
+      arquitectura y datos del autor.
+- [x] Esquema SQL (`backend/db/schema.sql`) y datos de ejemplo (`backend/db/seed.sql`).
+- [x] `backend/.env.example`, `frontend/.env.example` y `.gitignore` (sin secretos).
+- [x] Build del frontend verificado (`npm run build`).
+- [ ] Subir el repositorio a GitHub (`git push`).
+- [ ] Crear el proyecto en Neon y ejecutar `npm run db:init && npm run db:seed`.
+- [ ] Desplegar el backend en Render/Railway y el frontend en Vercel.
+- [ ] Pegar la URL del repositorio en el botón **Vínculo** de la plataforma.
+
+### Comandos para publicar el repositorio
+
+```bash
+git remote add origin https://github.com/<TU_USUARIO>/<TU_REPOSITORIO>.git
+git push -u origin master
+```
+
+Si el repositorio remoto ya existe y usa otra rama (`main`), ejecuta
+`git branch -M main` antes del `push`.
