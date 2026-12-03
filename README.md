@@ -5,6 +5,10 @@
 
 **Repositorio GitHub:** <https://github.com/coterahiguitafarid-cloud/t3_react>
 
+**Demo desplegada:** <https://t3-react-navy.vercel.app>  
+**API desplegada:** <https://motora-api-iota.vercel.app/api>  
+**Base de datos:** PostgreSQL en Neon (proyecto `motora`)
+
 ## Contenido
 
 1. [Descripción](#descripción)
@@ -301,10 +305,10 @@ Vercel detecta automáticamente `backend/src/app.js` (que exporta la app como
    - `DATABASE_URL` = cadena **Pooled** de Neon (`...sslmode=require`)
    - `JWT_SECRET` = secreto largo (`openssl rand -hex 32`)
    - `NODE_ENV` = `production`
-   - `CORS_ORIGIN` = `https://tu-frontend.vercel.app` (o `*` si usas proxy)
+   - `CORS_ORIGIN` = `https://t3-react-navy.vercel.app`
 4. **Deploy** y prueba:
    ```
-   https://tu-backend.vercel.app/api/health
+   https://motora-api-iota.vercel.app/api/health
    ```
    Debe responder `{ "ok": true, "service": "motora-api" }`.
 
@@ -341,7 +345,7 @@ En `frontend/vercel.json` reemplaza la URL del rewrite por la URL real del
 backend (Vercel, Render o Railway):
 
 ```json
-{ "source": "/api/(.*)", "destination": "https://tu-backend.vercel.app/api/$1" }
+{ "source": "/api/(.*)", "destination": "https://motora-api-iota.vercel.app/api/$1" }
 ```
 
 En Vercel deja `VITE_API_URL=/api` (o sin definir). El navegador llama a
@@ -353,7 +357,7 @@ Las rutas del SPA siguen funcionando por el segundo rewrite.
 En Vercel → **Settings → Environment Variables**:
 
 ```
-VITE_API_URL=https://tu-backend.vercel.app/api
+VITE_API_URL=https://motora-api-iota.vercel.app/api
 ```
 
 Y en el backend configura `CORS_ORIGIN=https://tu-proyecto.vercel.app`
@@ -416,8 +420,9 @@ despues de cambiar variables (Vite las incrusta en el build).
 - [x] `backend/.env.example`, `frontend/.env.example` y `.gitignore` (sin secretos).
 - [x] Build del frontend verificado (`npm run build`).
 - [x] Subir el repositorio a GitHub (`git push` a la rama `main`).
-- [ ] Crear el proyecto en Neon y ejecutar `npm run db:init && npm run db:seed`.
-- [ ] Desplegar el backend en Vercel (o Render/Railway) y el frontend en Vercel.
+- [x] Crear el proyecto en Neon y ejecutar `npm run db:init && npm run db:seed`.
+- [x] Desplegar el backend en Vercel: <https://motora-api-iota.vercel.app/api>.
+- [x] Desplegar el frontend en Vercel: <https://t3-react-navy.vercel.app>.
 - [ ] Pegar la URL del repositorio en el botón **Vínculo** de la plataforma.
 
 ### Repositorio ya publicado

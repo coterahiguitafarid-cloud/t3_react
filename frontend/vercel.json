@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://REEMPLAZA-CON-TU-BACKEND.onrender.com/api/$1" },
+    { "source": "/api/(.*)", "destination": "https://motora-api-iota.vercel.app/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
