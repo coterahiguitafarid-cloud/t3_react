@@ -36,7 +36,8 @@ La base de datos es **PostgreSQL alojada en Neon** (`DATABASE_URL`). **No se usa
 - Formulario de contacto persistido en base de datos.
 - API REST con validaciones Zod, CORS, errores JSON y rate limit básico.
 - Scripts idempotentes para crear el esquema y cargar datos de prueba.
-- Preparado para desplegar frontend en Vercel y backend en Render/Railway.
+- Preparado para desplegar frontend y backend en **Vercel**, con la base de datos en **Neon**.
+- Incluye configuración alternativa para Render/Railway si se prefiere un servidor 24/7.
 
 ## Interfaz gráfica
 
@@ -82,7 +83,7 @@ t3_react/
 │  │  ├─ pages/              # Landing, Models, Dashboard, Contact...
 │  │  └─ shared/api.js       # Cliente central de la API
 │  └─ vercel.json            # Rewrite SPA + proxy /api -> backend
-├─ backend/                  # Node.js + Express
+├─ backend/                  # Node.js + Express (Vercel Function o Render)
 │  ├─ src/
 │  │  ├─ config.js           # Variables de entorno
 │  │  ├─ db.js               # Pool de PostgreSQL (SSL para Neon)
@@ -280,28 +281,48 @@ El token se obtiene en `signup`/`login` y se guarda en `localStorage` bajo
 
 ---
 
-## 4. Desplegar el backend (Render o Railway)
+## 4. Desplegar el backend (Vercel, Render o Railway)
 
-El backend es un servidor Node normal (no serverless), por eso no se despliega
-dentro de Vercel. Dos opciones gratuitas:
+El backend es una app **Express** y se puede desplegar como Vercel Function o
+como servidor Node normal. La opción más simple es Vercel, porque deja todo el
+proyecto en la misma plataforma.
 
-### Render (recomendado)
+### Opcion A - Vercel (recomendada)
 
-1. Sube el repo a GitHub.
-2. Render → **New → Blueprint** y selecciona el repo (usa `render.yaml`).
+Vercel detecta automáticamente `backend/src/app.js` (que exporta la app como
+`default`) y la publica como una Function. No hace falta agregar otro archivo.
+
+1. En Vercel: **Add New → Project** e importa el mismo repositorio de GitHub.
+2. Configura el proyecto:
+   - **Root Directory**: `backend`
+   - **Framework Preset**: `Express` (si no lo detecta, selecciónalo)
+   - **Build Command** y **Output Directory**: deja los valores por defecto.
+3. En **Environment Variables** agrega:
+   - `DATABASE_URL` = cadena **Pooled** de Neon (`...sslmode=require`)
+   - `JWT_SECRET` = secreto largo (`openssl rand -hex 32`)
+   - `NODE_ENV` = `production`
+   - `CORS_ORIGIN` = `https://tu-frontend.vercel.app` (o `*` si usas proxy)
+4. **Deploy** y prueba:
+   ```
+   https://tu-backend.vercel.app/api/health
+   ```
+   Debe responder `{ "ok": true, "service": "motora-api" }`.
+
+> En Vercel se usa `src/app.js` como Function. `src/server.js` (`npm start`)
+> queda para desarrollo local y para Render/Railway.
+
+### Opcion B - Render (servidor 24/7)
+
+1. Render → **New → Blueprint** y selecciona el repo (usa `render.yaml`).
    O crea un **Web Service** con:
    - Root Directory: `backend`
    - Build Command: `npm install`
    - Start Command: `npm start`
-3. En **Environment** define:
-   - `DATABASE_URL` = cadena de Neon
-   - `JWT_SECRET` = secreto largo (`openssl rand -hex 32`)
-   - `CORS_ORIGIN` = `https://tu-proyecto.vercel.app`
-   - `NODE_ENV` = `production`
-4. Health check: `/api/health`. Copia la URL publica, ej.
+2. En **Environment** define las mismas variables del paso 3 de Vercel.
+3. Health check: `/api/health`. Copia la URL pública, ej.
    `https://motora-api.onrender.com`.
 
-### Railway
+### Opcion C - Railway
 
 1. Railway → **New Project → Deploy from GitHub**.
 2. Define las mismas variables.
@@ -316,10 +337,11 @@ Tienes dos caminos; elige uno.
 
 ### Opcion A - Proxy de Vercel (sin CORS, recomendada)
 
-En `frontend/vercel.json` reemplaza la URL del rewrite:
+En `frontend/vercel.json` reemplaza la URL del rewrite por la URL real del
+backend (Vercel, Render o Railway):
 
 ```json
-{ "source": "/api/(.*)", "destination": "https://motora-api.onrender.com/api/$1" }
+{ "source": "/api/(.*)", "destination": "https://tu-backend.vercel.app/api/$1" }
 ```
 
 En Vercel deja `VITE_API_URL=/api` (o sin definir). El navegador llama a
@@ -331,7 +353,7 @@ Las rutas del SPA siguen funcionando por el segundo rewrite.
 En Vercel → **Settings → Environment Variables**:
 
 ```
-VITE_API_URL=https://motora-api.onrender.com/api
+VITE_API_URL=https://tu-backend.vercel.app/api
 ```
 
 Y en el backend configura `CORS_ORIGIN=https://tu-proyecto.vercel.app`
@@ -393,9 +415,9 @@ despues de cambiar variables (Vite las incrusta en el build).
 - [x] Esquema SQL (`backend/db/schema.sql`) y datos de ejemplo (`backend/db/seed.sql`).
 - [x] `backend/.env.example`, `frontend/.env.example` y `.gitignore` (sin secretos).
 - [x] Build del frontend verificado (`npm run build`).
-- [ ] Subir el repositorio a GitHub (`git push`).
+- [x] Subir el repositorio a GitHub (`git push` a la rama `main`).
 - [ ] Crear el proyecto en Neon y ejecutar `npm run db:init && npm run db:seed`.
-- [ ] Desplegar el backend en Render/Railway y el frontend en Vercel.
+- [ ] Desplegar el backend en Vercel (o Render/Railway) y el frontend en Vercel.
 - [ ] Pegar la URL del repositorio en el botón **Vínculo** de la plataforma.
 
 ### Repositorio ya publicado
