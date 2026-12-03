@@ -1,0 +1,15 @@
+# Dependencias
+node_modules/
+dist/
+build/
+.vercel/
+
+# Entorno (nunca subas secretos)
+.env
+.env.local
+.env.*.local
+
+# Logs y sistema
+*.log
+.DS_Store
+Thumbs.db

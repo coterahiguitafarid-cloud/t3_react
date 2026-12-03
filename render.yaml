@@ -1,0 +1,18 @@
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: motora-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # se pega en el dashboard (Neon)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false # ej: https://tu-proyecto.vercel.app
