@@ -3,8 +3,7 @@
 > Catálogo de motos con autenticación, favoritos, cotizaciones y contacto.
 > Frontend **React + Vite + Material UI**, backend **Node.js + Express** y base de datos **PostgreSQL en Neon**.
 
-**Repositorio GitHub:** `https://github.com/<TU_USUARIO>/<TU_REPOSITORIO>`
-(reemplaza este valor por la URL real antes de entregar).
+**Repositorio GitHub:** <https://github.com/coterahiguitafarid-cloud/t3_react>
 
 ## Contenido
 
@@ -61,14 +60,15 @@ La UI usa tema oscuro con acento naranja y componentes Material UI.
 
 - Nombre/alias registrado en Git: `coterahiguitafarid-cloud`
 - Correo registrado en Git: `coterahiguitafarid@gmail.com`
-- Repositorio GitHub: `https://github.com/<TU_USUARIO>/<TU_REPOSITORIO>`  
-  Reemplaza ese valor por la URL real antes de entregar.
+- Repositorio GitHub: <https://github.com/coterahiguitafarid-cloud/t3_react>
 
 ## Repositorio GitHub (Vínculo)
 
-Cuando subas el proyecto a GitHub, copia la URL del repositorio
-(`https://github.com/TU_USUARIO/TU_REPOSITORIO`) y pégala en el botón
-**Vínculo** de la plataforma de entrega.
+Copia esta URL y pégala en el botón **Vínculo** de la plataforma de entrega:
+
+```
+https://github.com/coterahiguitafarid-cloud/t3_react
+```
 
 ## Arquitectura del Proyecto
 
@@ -398,12 +398,19 @@ despues de cambiar variables (Vite las incrusta en el build).
 - [ ] Desplegar el backend en Render/Railway y el frontend en Vercel.
 - [ ] Pegar la URL del repositorio en el botón **Vínculo** de la plataforma.
 
-### Comandos para publicar el repositorio
+### Repositorio ya publicado
+
+El código ya está en la rama `main` del repositorio:
 
 ```bash
-git remote add origin https://github.com/<TU_USUARIO>/<TU_REPOSITORIO>.git
-git push -u origin master
+git remote add origin https://github.com/coterahiguitafarid-cloud/t3_react.git
+git push -u origin main
 ```
 
-Si el repositorio remoto ya existe y usa otra rama (`main`), ejecuta
-`git branch -M main` antes del `push`.
+Para futuras actualizaciones:
+
+```bash
+git add .
+git commit -m "descripcion del cambio"
+git push
+```
